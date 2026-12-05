@@ -1,13 +1,13 @@
 def selection_sort(array):
     n = len(array)
     for outer in range(n):
-        min_index = outer
+        smallest = outer
         for inner in range(outer + 1, n):
-            x = array[inner]
-            y = array[min_index]
-            if array[inner] < array[min_index]:
-                min_index = inner
-        array[outer], array[min_index] = array[min_index], array[outer]
+            array_inner = array[inner]
+            array_min_index = array[smallest]
+            if array[inner] < array[smallest]:
+                smallest = inner
+        array[outer], array[smallest] = array[smallest], array[outer]
     return array
 
 print(selection_sort([36,63,4,94,12]))
