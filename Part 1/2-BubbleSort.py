@@ -1,17 +1,12 @@
-from random import randint
-N = 10
 
-a = []
+array = [36, 63, 4, 94, 12, 35, 3, 27, 11, 28]
+array_length = len(array)
 
-for i in range(N):
-    a.append(randint(1,99))
-print(a)
+for outer in range(array_length-1):
+    for inner in range(array_length - outer - 1):
+        x = array[inner] # для наглядности 
+        y = array[inner + 1] # для наглядности 
+        if array[inner] > array[inner + 1]:
+            array[inner], array[inner + 1] = array[inner + 1], array[inner]
 
-for i in range(N-1):
-    for j in range(N - i - 1):
-        if a[j] > a[j + 1]:
-            x = a[j] # для наглядности 
-            y = a[j + 1] # для наглядности 
-            a[j], a[j + 1] = a[j + 1], a[j]
-
-print(a)
+print(array)
