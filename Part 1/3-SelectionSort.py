@@ -1,20 +1,13 @@
-from random import randint
-def selection_sort(arr):
-    n = len(arr)
+def selection_sort(array):
+    n = len(array)
+    for outer in range(n):
+        min_index = outer
+        for inner in range(outer + 1, n):
+            x = array[inner]
+            y = array[min_index]
+            if array[inner] < array[min_index]:
+                min_index = inner
+        array[outer], array[min_index] = array[min_index], array[outer]
+    return array
 
-    for i in range(n):
-        min_index = i
-
-        for j in range(i + 1, n):
-            if arr[j] < arr[min_index]:
-                min_index = j
-
-        arr[i], arr[min_index] = arr[min_index], arr[i]
-
-    return arr
-numbers = []
-for i in range(10):
-    numbers.append(randint(1,99))
-
-
-print(selection_sort(numbers))
+print(selection_sort([36,63,4,94,12]))
