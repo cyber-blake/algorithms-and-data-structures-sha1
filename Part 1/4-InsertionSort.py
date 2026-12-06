@@ -12,6 +12,6 @@ def insertionSort(arr):
         arr[inner + 1] = key      
 
 
-arr = [12, 11, 13, 5, -1]
+arr = [36,63,4,94,12]
 insertionSort(arr)
 print(arr)
